@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight & Calorie Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .goal-section {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .goal-section h2 {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 12px 16px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus, input[type="date"]:focus {
+            outline: none;
+            border-color: #666;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .radio-option label:hover {
+            border-color: #666;
+        }
+
+        .entry-section {
+            margin-bottom: 32px;
+        }
+
+        .entry-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            background: #e0e0e0;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .entries-list {
+            max-height: 240px;
+            overflow-y: auto;
+            margin-bottom: 24px;
+        }
+
+        .entry-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .entry-info {
+            display: flex;
+            gap: 24px;
+        }
+
+        .entry-date {
+            color: #888;
+            min-width: 80px;
+        }
+
+        .entry-data {
+            color: #fff;
+        }
+
+        .delete-btn {
+            padding: 4px 8px;
+            background: transparent;
+            color: #666;
+            border: 1px solid #222;
+            font-size: 16px;
+            line-height: 1;
+            min-width: 28px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #ff4444;
+            color: #fff;
+            border-color: #ff4444;
+        }
+
+        .analysis {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .analysis h2 {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .recommendation {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .recommendation-title {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .recommendation-value {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .recommendation-detail {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .recommendation.positive {
+            border-color: #4CAF50;
+        }
+
+        .recommendation.warning {
+            border-color: #ff9800;
+        }
+
+        .recommendation.alert {
+            border-color: #f44336;
+        }
+
+        .clear-data-section {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #222;
+        }
+
+        .clear-data-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: #666;
+            border: 1px solid #333;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .clear-data-btn:hover {
+            background: #ff4444;
+            color: #fff;
+            border-color: #ff4444;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px;
+            }
+
+            .entry-form {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weight & Calorie Tracker</h1>
+        <p class="subtitle">Evidence-based fat loss monitoring</p>
+
+        <div class="goal-section">
+            <h2>Your Goal</h2>
+            <div class="input-group">
+                <label>Target Rate of Loss (% body weight per week)</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="slow" name="rate" value="0.375" checked>
+                        <label for="slow">Slow<br>0.25-0.5%</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="moderate" name="rate" value="0.75">
+                        <label for="moderate">Moderate<br>0.5-1.0%</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="aggressive" name="rate" value="1.25">
+                        <label for="aggressive">Aggressive<br>>1.0%</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="entry-section">
+            <div class="entry-form">
+                <div class="input-group">
+                    <label>Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="input-group">
+                    <label>Weight (lbs)</label>
+                    <input type="number" id="weight" step="0.1" placeholder="180.5" required>
+                </div>
+                <div class="input-group">
+                    <label>Calories</label>
+                    <input type="number" id="calories" step="1" placeholder="2000" required>
+                </div>
+            </div>
+            <button onclick="addEntry()">Add Entry</button>
+
+            <div class="entries-list" id="entriesList"></div>
+        </div>
+
+        <div class="analysis" id="analysis"></div>
+
+        <div class="clear-data-section">
+            <button class="clear-data-btn" onclick="clearAllData()">Clear All Data</button>
+        </div>
+    </div>
+
+    <script>
+        // ====================================================================
+        // DATA STORAGE
+        // ====================================================================
+        
+        // This array holds all your weight and calorie entries
+        // Each entry is an object with: { date, weight, calories }
+        let entries = [];
+
+        // Set today's date as the default in the date input field
+        // This saves you from having to manually select today each time
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Load entries from browser's permanent storage (localStorage)
+        // localStorage keeps data even after you close your browser
+        function loadEntries() {
+            // Try to get saved data from localStorage
+            const stored = localStorage.getItem('weightEntries');
+            
+            // If we found saved data, use it
+            if (stored) {
+                // Convert the saved text back into a JavaScript array
+                entries = JSON.parse(stored);
+                
+                // Display the entries on screen
+                renderEntries();
+                
+                // Calculate and show the analysis
+                updateAnalysis();
+            }
+        }
+
+        // Save entries to browser's permanent storage
+        // This runs every time you add or delete an entry
+        function saveEntries() {
+            // Convert our array to text and save it
+            // localStorage can only store text, so we use JSON.stringify
+            localStorage.setItem('weightEntries', JSON.stringify(entries));
+        }
+
+        // ====================================================================
+        // ADDING NEW ENTRIES
+        // ====================================================================
+        
+        // This function runs when you click the "Add Entry" button
+        function addEntry() {
+            // Get the values from the three input fields
+            const date = document.getElementById('date').value;
+            const weight = parseFloat(document.getElementById('weight').value);  // parseFloat allows decimals
+            const calories = parseInt(document.getElementById('calories').value);  // parseInt for whole numbers
+
+            // Make sure all fields have values (basic validation)
+            if (!date || !weight || !calories) {
+                alert('Please fill in all fields');
+                return;  // Stop here if any field is empty
+            }
+
+            // Check if we already have an entry for this date
+            const existingIndex = entries.findIndex(e => e.date === date);
+            
+            if (existingIndex !== -1) {
+                // If date exists, update that entry (overwrite)
+                entries[existingIndex] = { date, weight, calories };
+            } else {
+                // If it's a new date, add it to the array
+                entries.push({ date, weight, calories });
+            }
+
+            // Sort all entries by date (oldest to newest)
+            // This ensures the data is in chronological order for calculations
+            entries.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            // Save to localStorage so data persists
+            saveEntries();
+            
+            // Update the display to show the new entry
+            renderEntries();
+            
+            // Recalculate the analysis with the new data
+            updateAnalysis();
+
+            // Clear the weight and calorie fields for the next entry
+            document.getElementById('weight').value = '';
+            document.getElementById('calories').value = '';
+            
+            // Automatically advance the date to tomorrow
+            // This makes daily tracking faster
+            const nextDate = new Date(date);
+            nextDate.setDate(nextDate.getDate() + 1);
+            document.getElementById('date').valueAsDate = nextDate;
+        }
+
+        // ====================================================================
+        // DELETING ENTRIES
+        // ====================================================================
+        
+        // Remove an entry from the list
+        // The 'index' parameter tells us which entry to delete
+        function deleteEntry(index) {
+            // Remove 1 item at position 'index'
+            entries.splice(index, 1);
+            
+            // Save the updated list
+            saveEntries();
+            
+            // Refresh the display
+            renderEntries();
+            
+            // Recalculate analysis without that entry
+            updateAnalysis();
+        }
+
+        // ====================================================================
+        // DISPLAYING ENTRIES
+        // ====================================================================
+        
+        // Show all entries in the list on screen
+        function renderEntries() {
+            const list = document.getElementById('entriesList');
+            
+            // If no entries exist yet, show a helpful message
+            if (entries.length === 0) {
+                list.innerHTML = '<div class="empty-state">No entries yet. Add your first data point above.</div>';
+                return;
+            }
+
+            // Create HTML for each entry
+            // .map() transforms each entry into HTML
+            // .reverse() shows newest entries first (better UX)
+            // .join('') combines all the HTML into one string
+            list.innerHTML = entries.map((entry, index) => `
+                <div class="entry-item">
+                    <div class="entry-info">
+                        <span class="entry-date">${formatDate(entry.date)}</span>
+                        <span class="entry-data">${entry.weight} lbs</span>
+                        <span class="entry-data">${entry.calories} cal</span>
+                    </div>
+                    <button class="delete-btn" onclick="deleteEntry(${index})" title="Delete entry">×</button>
+                </div>
+            `).reverse().join('');
+        }
+
+        // Convert a date string like "2024-10-30" to "Oct 30"
+        function formatDate(dateStr) {
+            // Add time to prevent timezone issues
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+
+        function updateAnalysis() {
+            const analysisDiv = document.getElementById('analysis');
+
+            if (entries.length < 7) {
+                analysisDiv.innerHTML = `
+                    <div class="empty-state">
+                        Need at least 7 days of data for analysis<br>
+                        <strong>${entries.length}/7 entries</strong>
+                    </div>
+                `;
+                return;
+            }
+
+            // Get last 14 days for comparison (or all data if less)
+            const recentEntries = entries.slice(-14);
+            
+            // Calculate average weight and calories for first and second week
+            const midpoint = Math.floor(recentEntries.length / 2);
+            const week1 = recentEntries.slice(0, midpoint);
+            const week2 = recentEntries.slice(midpoint);
+
+            const avgWeight1 = week1.reduce((sum, e) => sum + e.weight, 0) / week1.length;
+            const avgWeight2 = week2.reduce((sum, e) => sum + e.weight, 0) / week2.length;
+            const avgCalories = recentEntries.reduce((sum, e) => sum + e.calories, 0) / recentEntries.length;
+
+            // Calculate weight change
+            const weightChange = avgWeight2 - avgWeight1;
+            const daysElapsed = (new Date(week2[week2.length - 1].date) - new Date(week1[0].date)) / (1000 * 60 * 60 * 24);
+            const weeklyChange = (weightChange / daysElapsed) * 7;
+            const percentChange = (weeklyChange / avgWeight2) * 100;
+
+            // Get target rate
+            const targetRate = parseFloat(document.querySelector('input[name="rate"]:checked').value);
+
+            // Calculate TDEE based on weight change and calories
+            // Weight change in lbs * 3500 cal/lb = total calorie deficit/surplus
+            const totalCalorieChange = weightChange * 3500;
+            const dailyCalorieChange = totalCalorieChange / daysElapsed;
+            const estimatedTDEE = avgCalories - dailyCalorieChange;
+
+            // Calculate recommendation
+            const currentWeeklyRate = Math.abs(percentChange);
+            const targetWeeklyLoss = (targetRate / 100) * avgWeight2;
+            const currentWeeklyLoss = Math.abs(weeklyChange);
+            const weeklyLossDifference = targetWeeklyLoss - currentWeeklyLoss;
+            
+            // 3500 calories per pound of fat
+            const calorieAdjustment = Math.round((weeklyLossDifference * 3500) / 7);
+
+            let recommendation = '';
+            let recommendationType = '';
+
+            if (Math.abs(percentChange) < 0.05) {
+                recommendation = 'Weight stable';
+                recommendationType = 'warning';
+            } else if (percentChange > 0) {
+                recommendation = 'Weight increasing';
+                recommendationType = 'alert';
+            } else if (currentWeeklyRate < targetRate - 0.15) {
+                recommendation = `Reduce by ${Math.abs(calorieAdjustment)} cal/day`;
+                recommendationType = 'warning';
+            } else if (currentWeeklyRate > targetRate + 0.15) {
+                recommendation = `Increase by ${Math.abs(calorieAdjustment)} cal/day`;
+                recommendationType = 'warning';
+            } else {
+                recommendation = 'On track';
+                recommendationType = 'positive';
+            }
+
+            let detail = '';
+            if (recommendationType === 'positive') {
+                detail = `Your rate of ${Math.abs(percentChange).toFixed(2)}% per week is within target range`;
+            } else if (percentChange > 0) {
+                detail = `Gaining ${percentChange.toFixed(2)}% per week. Reduce calories to create a deficit`;
+            } else if (recommendationType === 'warning') {
+                detail = `Current rate: ${Math.abs(percentChange).toFixed(2)}% per week vs target: ${targetRate}%`;
+            }
+
+            analysisDiv.innerHTML = `
+                <h2>Analysis</h2>
+                <div class="stat-grid">
+                    <div class="stat">
+                        <div class="stat-value">${avgWeight2.toFixed(1)}</div>
+                        <div class="stat-label">Current Weight (lbs)</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${weeklyChange > 0 ? '+' : ''}${weeklyChange.toFixed(2)}</div>
+                        <div class="stat-label">Weekly Change (lbs)</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${Math.round(avgCalories)}</div>
+                        <div class="stat-label">Avg Calories</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${Math.round(estimatedTDEE)}</div>
+                        <div class="stat-label">Est. TDEE</div>
+                    </div>
+                </div>
+                <div class="recommendation ${recommendationType}">
+                    <div class="recommendation-title">Recommendation</div>
+                    <div class="recommendation-value">${recommendation}</div>
+                    <div class="recommendation-detail">${detail}</div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        loadEntries();
+    </script>
+</body>
+</html>
